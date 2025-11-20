@@ -1,0 +1,77 @@
+import 'package:flutter/material.dart';
+import 'package:wallet/data/model/movements_model.dart';
+import 'package:wallet/repository/movements_repository.dart';
+
+class RegisterMovementWidget extends StatefulWidget {
+  final MovementsRepository repo;
+
+  const RegisterMovementWidget(this.repo, {super.key});
+
+  @override
+  State<RegisterMovementWidget> createState() => _RegisterMovementWidgetState();
+}
+
+class _RegisterMovementWidgetState extends State<RegisterMovementWidget> {
+  TextEditingController titleController = TextEditingController();
+  TextEditingController valueController = TextEditingController();
+  TextEditingController dayController = TextEditingController();
+  TextEditingController monthController = TextEditingController();
+  TextEditingController yearController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.all(8.0),
+      child: Column(
+        children: [
+          TextField(
+            decoration: InputDecoration(labelText: 'Título'),
+            controller: titleController,
+          ),
+
+          TextField(
+            decoration: InputDecoration(labelText: 'Valor'),
+            controller: valueController,
+            keyboardType: TextInputType.number,
+          ),
+
+          TextButton(
+            onPressed: () async {
+              final picked = await showDatePicker(
+                context: context,
+                initialDate: DateTime.now(),
+                firstDate: DateTime(1900),
+                lastDate: DateTime(2100),
+              );
+              picked != null
+                  ? {
+                      dayController.text = picked.day.toString(),
+                      monthController.text = picked.month.toString(),
+                      yearController.text = picked.year.toString(),
+                      setState(() {}),
+                    }
+                  : null;
+            },
+            child: Text(
+              '${dayController.text}/${monthController.text}/${yearController.text}',
+            ),
+          ),
+
+          IconButton(
+            onPressed: () {
+              widget.repo.movements.add(MovementModel(
+                title: titleController.text,
+                value: double.parse(valueController.text),
+                day: int.parse(dayController.text),
+                month: int.parse(monthController.text),
+                year: int.parse(yearController.text),
+              ));
+              Navigator.pop(context, true);
+            },
+            icon: Icon(Icons.add),
+          ),
+        ],
+      ),
+    );
+  }
+}
