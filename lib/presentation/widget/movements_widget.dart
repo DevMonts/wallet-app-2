@@ -18,12 +18,15 @@ class _MovementsWidgetState extends State<MovementsWidget> {
       children: [
         ...widget.repo.movements.map(
           (MovementModel movement) => ListTile(
-            leading: Text(
-              '${movement.day}\n${movement.month}\n${movement.year}',
-              textAlign: TextAlign.center,
+            leading: Text(movement.id.toString()),
+            title: Text(movement.title, textAlign: TextAlign.center),
+            subtitle: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Text('R\$${movement.value.toStringAsFixed(2)}'),
+                Text('${movement.day}/${movement.month}/${movement.year}'),
+              ],
             ),
-            title: Text(movement.title),
-            subtitle: Text('R\$${movement.value.toStringAsFixed(2)}'),
             trailing: IconButton(
               icon: const Icon(Icons.delete),
               onPressed: () =>

@@ -1,4 +1,5 @@
 class MovementModel {
+  int id;
   String title;
   double value;
   int day;
@@ -6,10 +7,11 @@ class MovementModel {
   int year;
 
   MovementModel({
-    this.title = '',
-    this.value = 0.0,
-    this.day = 0,
-    this.month = 0,
-    this.year = 0,
+    required this.id,
+    required this.title,
+    required this.value,
+    required this.day,
+    required this.month,
+    required this.year,
   });
 }

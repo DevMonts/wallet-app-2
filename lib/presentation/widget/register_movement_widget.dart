@@ -59,13 +59,16 @@ class _RegisterMovementWidgetState extends State<RegisterMovementWidget> {
 
           IconButton(
             onPressed: () {
-              widget.repo.movements.add(MovementModel(
-                title: titleController.text,
-                value: double.parse(valueController.text),
-                day: int.parse(dayController.text),
-                month: int.parse(monthController.text),
-                year: int.parse(yearController.text),
-              ));
+              widget.repo.movements.add(
+                MovementModel(
+                  id: widget.repo.movements.length + 1,
+                  title: titleController.text,
+                  value: double.parse(valueController.text),
+                  day: int.parse(dayController.text),
+                  month: int.parse(monthController.text),
+                  year: int.parse(yearController.text),
+                ),
+              );
               Navigator.pop(context, true);
             },
             icon: Icon(Icons.add),
