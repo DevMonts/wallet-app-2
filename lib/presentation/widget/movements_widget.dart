@@ -23,7 +23,7 @@ class _MovementsWidgetState extends State<MovementsWidget> {
           subtitle: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Text('R\$${movement.value.toStringAsFixed(2)}'),
+              Text('R\$ ${movement.value.toStringAsFixed(2)}'),
               Text('${movement.day}/${movement.month}/${movement.year}'),
             ],
           ),

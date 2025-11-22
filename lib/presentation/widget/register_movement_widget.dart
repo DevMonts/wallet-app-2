@@ -32,7 +32,10 @@ class _RegisterMovementWidgetState extends State<RegisterMovementWidget> {
           TextField(
             decoration: InputDecoration(labelText: 'Valor'),
             controller: valueController,
-            keyboardType: TextInputType.number,
+            keyboardType: TextInputType.numberWithOptions(
+              decimal: true,
+              signed: true,
+            ),
           ),
 
           TextButton(
