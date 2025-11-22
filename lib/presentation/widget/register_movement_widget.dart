@@ -18,6 +18,8 @@ class _RegisterMovementWidgetState extends State<RegisterMovementWidget> {
   TextEditingController monthController = TextEditingController();
   TextEditingController yearController = TextEditingController();
 
+  bool isValid = true;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -62,17 +64,25 @@ class _RegisterMovementWidgetState extends State<RegisterMovementWidget> {
 
           IconButton(
             onPressed: () {
-              widget.repo.movements.add(
-                MovementModel(
-                  id: widget.repo.movements.length + 1,
-                  title: titleController.text,
-                  value: double.parse(valueController.text),
-                  day: int.parse(dayController.text),
-                  month: int.parse(monthController.text),
-                  year: int.parse(yearController.text),
-                ),
-              );
-              Navigator.pop(context, true);
+              if (titleController.text.isEmpty ||
+                  valueController.text.isEmpty ||
+                  dayController.text.isEmpty ||
+                  monthController.text.isEmpty ||
+                  yearController.text.isEmpty) {
+                setState(() => isValid = false);
+              } else {
+                widget.repo.movements.add(
+                  MovementModel(
+                    id: widget.repo.movements.length + 1,
+                    title: titleController.text,
+                    value: double.parse(valueController.text),
+                    day: int.parse(dayController.text),
+                    month: int.parse(monthController.text),
+                    year: int.parse(yearController.text),
+                  ),
+                );
+                Navigator.pop(context, true);
+              }
             },
             icon: Icon(Icons.add),
           ),
