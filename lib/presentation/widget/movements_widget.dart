@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:wallet/data/model/movements_model.dart';
 import 'package:wallet/repository/movements_repository.dart';
 
 class MovementsWidget extends StatefulWidget {
@@ -14,27 +13,27 @@ class MovementsWidget extends StatefulWidget {
 class _MovementsWidgetState extends State<MovementsWidget> {
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      children: [
-        ...widget.repo.movements.map(
-          (MovementModel movement) => ListTile(
-            leading: Text(movement.id.toString()),
-            title: Text(movement.title, textAlign: TextAlign.center),
-            subtitle: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Text('R\$${movement.value.toStringAsFixed(2)}'),
-                Text('${movement.day}/${movement.month}/${movement.year}'),
-              ],
-            ),
-            trailing: IconButton(
-              icon: const Icon(Icons.delete),
-              onPressed: () =>
-                  setState(() => widget.repo.deleteMovement(movement)),
-            ),
+    return ListView.builder(
+      itemCount: widget.repo.movements.length,
+      itemBuilder: (_, index) {
+        final movement = widget.repo.movements.elementAt(index);
+        return ListTile(
+          leading: Text(movement.id.toString()),
+          title: Text(movement.title, textAlign: TextAlign.center),
+          subtitle: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Text('R\$${movement.value.toStringAsFixed(2)}'),
+              Text('${movement.day}/${movement.month}/${movement.year}'),
+            ],
           ),
-        ),
-      ],
+          trailing: IconButton(
+            icon: const Icon(Icons.delete),
+            onPressed: () =>
+                setState(() => widget.repo.deleteMovement(movement)),
+          ),
+        );
+      },
     );
   }
 }
