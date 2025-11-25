@@ -14,9 +14,7 @@ class RegisterMovementWidget extends StatefulWidget {
 class _RegisterMovementWidgetState extends State<RegisterMovementWidget> {
   TextEditingController titleController = TextEditingController();
   TextEditingController valueController = TextEditingController();
-  TextEditingController dayController = TextEditingController();
-  TextEditingController monthController = TextEditingController();
-  TextEditingController yearController = TextEditingController();
+  TextEditingController dateController = TextEditingController();
 
   bool isValid = true;
 
@@ -40,7 +38,7 @@ class _RegisterMovementWidgetState extends State<RegisterMovementWidget> {
             ),
           ),
 
-          TextButton(
+          IconButton(
             onPressed: () async {
               final picked = await showDatePicker(
                 context: context,
@@ -50,25 +48,21 @@ class _RegisterMovementWidgetState extends State<RegisterMovementWidget> {
               );
               picked != null
                   ? {
-                      dayController.text = picked.day.toString(),
-                      monthController.text = picked.month.toString(),
-                      yearController.text = picked.year.toString(),
+                      dateController.text = picked.toIso8601String(),
                       setState(() {}),
                     }
                   : null;
             },
-            child: Text(
-              '${dayController.text}/${monthController.text}/${yearController.text}',
-            ),
+            icon: dateController.text.isEmpty
+                ? Icon(Icons.calendar_month)
+                : Text(dateController.text),
           ),
 
           IconButton(
             onPressed: () {
               if (titleController.text.isEmpty ||
                   valueController.text.isEmpty ||
-                  dayController.text.isEmpty ||
-                  monthController.text.isEmpty ||
-                  yearController.text.isEmpty) {
+                  dateController.text.isEmpty) {
                 setState(() => isValid = false);
               } else {
                 widget.repo.movements.add(
@@ -76,9 +70,7 @@ class _RegisterMovementWidgetState extends State<RegisterMovementWidget> {
                     id: widget.repo.movements.length + 1,
                     title: titleController.text,
                     value: double.parse(valueController.text),
-                    day: int.parse(dayController.text),
-                    month: int.parse(monthController.text),
-                    year: int.parse(yearController.text),
+                    date: DateTime.parse(dateController.text),
                   ),
                 );
                 Navigator.pop(context, true);

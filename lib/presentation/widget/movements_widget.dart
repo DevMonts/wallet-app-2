@@ -24,7 +24,7 @@ class _MovementsWidgetState extends State<MovementsWidget> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text('R\$ ${movement.value.toStringAsFixed(2)}'),
-              Text('${movement.day}/${movement.month}/${movement.year}'),
+              Text(movement.date.toString()),
             ],
           ),
           trailing: IconButton(

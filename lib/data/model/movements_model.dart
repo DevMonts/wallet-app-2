@@ -2,16 +2,12 @@ class MovementModel {
   int id;
   String title;
   double value;
-  int day;
-  int month;
-  int year;
+  DateTime date;
 
   MovementModel({
     required this.id,
     required this.title,
     required this.value,
-    required this.day,
-    required this.month,
-    required this.year,
+    required this.date,
   });
 }

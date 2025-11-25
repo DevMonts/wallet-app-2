@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wallet/presentation/widget/graphic_widget.dart';
 import 'package:wallet/presentation/widget/movements_widget.dart';
 import 'package:wallet/presentation/widget/register_movement_widget.dart';
 import 'package:wallet/repository/movements_repository.dart';
@@ -14,6 +15,11 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   MovementsRepository movement = MovementsRepository();
+
+  int currentIndex = 0;
+
+  late List pages = [MovementsWidget(movement), GraphicWidget(movement)];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,13 +32,29 @@ class _HomePageState extends State<HomePage> {
                 context: context,
                 builder: (_) => RegisterMovementWidget(movement),
               );
-              result != null ? setState(() {}) : null;
+              result == true
+                  ? setState(() => pages[0] = MovementsWidget(movement))
+                  : null;
             },
             icon: const Icon(Icons.add),
           ),
         ],
       ),
-      body: MovementsWidget(movement),
+      body: pages[currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: currentIndex,
+        onTap: (index) => setState(() => currentIndex = index),
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.toc),
+            label: 'Movimentações',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.bar_chart),
+            label: 'Gráficos',
+          ),
+        ],
+      ),
     );
   }
 }
