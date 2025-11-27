@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:wallet/data/model/movements_model.dart';
 import 'package:wallet/repository/movements_repository.dart';
@@ -38,24 +39,16 @@ class _RegisterMovementWidgetState extends State<RegisterMovementWidget> {
             ),
           ),
 
-          IconButton(
-            onPressed: () async {
-              final picked = await showDatePicker(
-                context: context,
-                initialDate: DateTime.now(),
-                firstDate: DateTime(1900),
-                lastDate: DateTime(2100),
-              );
-              picked != null
-                  ? {
-                      dateController.text = picked.toIso8601String(),
-                      setState(() {}),
-                    }
-                  : null;
-            },
-            icon: dateController.text.isEmpty
-                ? Icon(Icons.calendar_month)
-                : Text(dateController.text),
+          Expanded(
+            child: CupertinoDatePicker(
+              initialDateTime: DateTime.now(),
+              minimumDate: DateTime(1900),
+              maximumDate: DateTime(2100),
+              onDateTimeChanged: (date) {
+                dateController.text = date.toString();
+                setState(() {});
+              },
+            ),
           ),
 
           IconButton(
